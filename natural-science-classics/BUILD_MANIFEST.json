@@ -1,0 +1,41 @@
+{
+  "tool": "cangjie-tools v2.5.0",
+  "published_hashes": {
+    "references\\capabilities\\argument-reconstruction.md": "a864ed844513a9cdc02a5c96213c423e76a2384092e33fa137f63d96fba5e630",
+    "references\\capabilities\\axiomatic-reconstruction.md": "da781d60c10b4ae9d14706ce1776e7495c09395031db157f702a7afa9ec05c07",
+    "references\\capabilities\\explanation-levels.md": "9bed196b9cd66a83c3d1b0beaa534cad69b47ae9306db22987219d4b4f695688",
+    "references\\capabilities\\hypothesis-triage.md": "efeaa204b8a3a807e0e909ae76b1e82805a2741b3dae3888e19d37145f59d3da",
+    "references\\capabilities\\molecular-info-flow.md": "381838aa26193dbd71a37d2388819cdbd075ef4e6dd722416f40ebd1edd64782",
+    "references\\capabilities\\natural-selection-explanation.md": "7a40c4012674dc619a452e9a59cebac7e15a3d5d748ff3801b9d721cf4dfaf96",
+    "references\\capabilities\\reference-frame-invariance.md": "7dc46cdfab367ab4f7f62bf76c14cfec4cf02510dda609a956de8937ca0c7c05",
+    "references\\capabilities\\research-target-selection.md": "2065a946699ea65892417a353d8cd26454944ad2cab70280b00e874c8b3f49d1",
+    "references\\capabilities\\sci-demarcation.md": "c59e281fd9e69b64c0e37d3ec66191b889cd022b69c4524598219bf6453f4f4c",
+    "references\\capabilities\\teleology-to-mechanism.md": "588d1301567a57e054c79971d60f8a4a0b87c724f6d4b3ba8d20653c5d9c2a2c",
+    "references\\capabilities\\theory-change-evaluation.md": "fbe9ab13935ea3885250cf594c2978d5b5ae32286ee16306a6a2ac0df598995b",
+    "references\\capability-index.md": "231e3ba2b5df010ca68afa8cd502abb3baff165073472ec5c0946f5fe80137c3",
+    "references\\cheatsheet.md": "c41d55b3e125b03f95e4b7db63f1f1fba3dc62405d77bc6fe439ff72a52c252e",
+    "references\\glossary.md": "34048d802ec359898de123ac056197d4fc8437ece88222fe2d8b787ca36bc6ec",
+    "references\\overview.md": "46d4eead81ac20e84bd2dffdef4ea91bbd7032cfd3d9b855b2f2f5d64a50ef91",
+    "SKILL.md": "baef143d8281c8310cda4c863a8831af77206b14c8ce0cf6804f5983f5de6bb9"
+  },
+  "note": "update/重编译前比对 published_hashes；检测到本地手改不得静默覆盖",
+  "bundle_id": "bundle.natural-science-classics",
+  "bundle_sha256": "ddb76a6070d69d41bfd895aa502a369bc91a43fe1d90d4f3c5ad4cc59b17e549",
+  "variant": "single",
+  "run_id": "run-20261204-143224-cafbcd",
+  "decision": {
+    "schema_version": 1,
+    "requested": "single",
+    "selected": "single",
+    "decision_policy": "single-first-v1",
+    "skill_budget": 8,
+    "promoted_count": 7,
+    "capability_count": 11,
+    "reasons": [
+      "用户显式选择 single，auto 决策器不覆盖用户选择"
+    ],
+    "alternative": "compact pack（1 个来源路由入口 + 7 个晋级 Skill，共 8 个可发现入口）",
+    "user_confirmed": true,
+    "preserve_strategy_on_update": true
+  }
+}
