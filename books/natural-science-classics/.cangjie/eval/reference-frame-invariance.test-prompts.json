@@ -1,0 +1,55 @@
+{
+  "skill": "reference-frame-invariance",
+  "version": "0.1.0",
+  "test_cases": [
+    {
+      "id": "should-trigger-01",
+      "type": "should_trigger",
+      "prompt": "双生子佯谬里到底谁变老了？",
+      "expected_behavior": "调用 reference-frame-invariance，列量分栏并用两条原理判定，指出加速方破对称",
+      "notes": "should_trigger"
+    },
+    {
+      "id": "should-trigger-02",
+      "type": "should_trigger",
+      "prompt": "为什么说'同时'是相对的？",
+      "expected_behavior": "调用 reference-frame-invariance，用闪电/车厢场景说明同时性随系变",
+      "notes": "should_trigger"
+    },
+    {
+      "id": "should-trigger-03",
+      "type": "should_trigger",
+      "prompt": "这个结论是客观事实还是我们选的坐标系造成的？",
+      "expected_behavior": "调用 reference-frame-invariance，区分变量与不变量",
+      "notes": "should_trigger"
+    },
+    {
+      "id": "should-not-trigger-01",
+      "type": "should_not_trigger",
+      "prompt": "光速是多少？",
+      "expected_behavior": "纯常数查询",
+      "notes": "should_not_trigger"
+    },
+    {
+      "id": "should-not-trigger-02",
+      "type": "should_not_trigger",
+      "prompt": "帮我推导一下爱因斯坦场方程",
+      "expected_behavior": "超出原书范围，属场方程推导，不应套用本 skill 的定性框架",
+      "notes": "should_not_trigger"
+    },
+    {
+      "id": "edge-01",
+      "type": "edge_case",
+      "prompt": "GPS 卫星上的钟为什么会变慢？",
+      "expected_behavior": "边界：可调用，但须指出引力场不可忽略，狭义只能给量级，需广义修正",
+      "notes": "edge_case"
+    },
+    {
+      "id": "edge-02",
+      "type": "edge_case",
+      "prompt": "汇率用美元标价还是人民币标价，哪个更真实？",
+      "expected_behavior": "边界：非物理场景的类比，可调用'变/不变'框架，但须声明这是类比不是相对论",
+      "notes": "edge_case"
+    }
+  ]
+}

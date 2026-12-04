@@ -1,0 +1,55 @@
+{
+  "skill": "molecular-info-flow",
+  "version": "0.1.0",
+  "test_cases": [
+    {
+      "id": "should-trigger-01",
+      "type": "should_trigger",
+      "prompt": "镰状细胞贫血在分子层面到底发生了什么？",
+      "expected_behavior": "调用 molecular-info-flow，按传递/表达/变异三问定位到点突变",
+      "notes": "should_trigger"
+    },
+    {
+      "id": "should-trigger-02",
+      "type": "should_trigger",
+      "prompt": "为什么'练出来的肌肉会遗传给孩子'是错的？",
+      "expected_behavior": "调用 molecular-info-flow，用中心法则的信息不回流说明",
+      "notes": "should_trigger"
+    },
+    {
+      "id": "should-trigger-03",
+      "type": "should_trigger",
+      "prompt": "同样是这个基因，为什么两个人表型不一样？",
+      "expected_behavior": "调用 molecular-info-flow，定位到表达/调控节点而非突变",
+      "notes": "should_trigger"
+    },
+    {
+      "id": "should-not-trigger-01",
+      "type": "should_not_trigger",
+      "prompt": "DNA 是谁发现的？",
+      "expected_behavior": "纯科学史事实查询",
+      "notes": "should_not_trigger"
+    },
+    {
+      "id": "should-not-trigger-02",
+      "type": "should_not_trigger",
+      "prompt": "这个性状为什么会被自然选择保留下来？",
+      "expected_behavior": "属选择层问题，应触发 natural-selection-explanation",
+      "notes": "should_not_trigger"
+    },
+    {
+      "id": "edge-01",
+      "type": "edge_case",
+      "prompt": "表观遗传是不是推翻了中心法则",
+      "expected_behavior": "边界：可调用，但须说明表观修饰影响表达而非信息从蛋白回流，中心法则未被推翻",
+      "notes": "edge_case"
+    },
+    {
+      "id": "edge-02",
+      "type": "edge_case",
+      "prompt": "这个突变会不会致病",
+      "expected_behavior": "边界：可调用做机制定位，但须声明不做临床判断，需专业检测",
+      "notes": "edge_case"
+    }
+  ]
+}

@@ -1,0 +1,55 @@
+{
+  "skill": "teleology-to-mechanism",
+  "version": "0.1.0",
+  "test_cases": [
+    {
+      "id": "should-trigger-01",
+      "type": "should_trigger",
+      "prompt": "这句话'植物为了获得更多阳光而向上生长'有问题吗？",
+      "expected_behavior": "调用 teleology-to-mechanism，标记—追问—改写三步",
+      "notes": "should_trigger"
+    },
+    {
+      "id": "should-trigger-02",
+      "type": "should_trigger",
+      "prompt": "亚里士多德的四因说怎么用来分析一个对象？",
+      "expected_behavior": "调用 teleology-to-mechanism，给四栏表并标主导因",
+      "notes": "should_trigger"
+    },
+    {
+      "id": "should-trigger-03",
+      "type": "should_trigger",
+      "prompt": "心脏的功能是泵血，这算目的论吗？",
+      "expected_behavior": "调用 teleology-to-mechanism，区分功能描述与目的断言",
+      "notes": "should_trigger"
+    },
+    {
+      "id": "should-not-trigger-01",
+      "type": "should_not_trigger",
+      "prompt": "心脏的结构是怎样的？",
+      "expected_behavior": "纯解剖知识查询",
+      "notes": "should_not_trigger"
+    },
+    {
+      "id": "should-not-trigger-02",
+      "type": "should_not_trigger",
+      "prompt": "这个论证的隐含前提是什么？",
+      "expected_behavior": "属论证结构分析，应触发 argument-reconstruction",
+      "notes": "should_not_trigger"
+    },
+    {
+      "id": "edge-01",
+      "type": "edge_case",
+      "prompt": "公司的这个部门存在是为了什么？",
+      "expected_behavior": "边界：可调用，但须先确认是否存在设计者与意图，人类组织的目的因可以合法使用",
+      "notes": "edge_case"
+    },
+    {
+      "id": "edge-02",
+      "type": "edge_case",
+      "prompt": "生态系统会自动趋于平衡，这是不是一种目的",
+      "expected_behavior": "边界：应判为投影（无意图主体），改写为负反馈机制",
+      "notes": "edge_case"
+    }
+  ]
+}

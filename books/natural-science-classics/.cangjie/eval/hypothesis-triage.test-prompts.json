@@ -1,0 +1,55 @@
+{
+  "skill": "hypothesis-triage",
+  "version": "0.1.0",
+  "test_cases": [
+    {
+      "id": "should-trigger-01",
+      "type": "should_trigger",
+      "prompt": "这个假设我到底要不要设计实验去验证？",
+      "expected_behavior": "调用 hypothesis-triage，按'换掉它结论变不变'三分类后给处置",
+      "notes": "should_trigger"
+    },
+    {
+      "id": "should-trigger-02",
+      "type": "should_trigger",
+      "prompt": "两种建模方式结果完全一样，我该选哪个？",
+      "expected_behavior": "调用 hypothesis-triage，判为中性假设，按便利性选",
+      "notes": "should_trigger"
+    },
+    {
+      "id": "should-trigger-03",
+      "type": "should_trigger",
+      "prompt": "为什么说欧氏几何和非欧几何没有哪个更真？",
+      "expected_behavior": "调用 hypothesis-triage，判为约定，只论便利不论真假",
+      "notes": "should_trigger"
+    },
+    {
+      "id": "should-not-trigger-01",
+      "type": "should_not_trigger",
+      "prompt": "帮我算一下这个回归的置信区间",
+      "expected_behavior": "纯统计计算，不涉及假设分类",
+      "notes": "should_not_trigger"
+    },
+    {
+      "id": "should-not-trigger-02",
+      "type": "should_not_trigger",
+      "prompt": "这个理论体系的地基有哪些？",
+      "expected_behavior": "属体系体检，应触发 axiomatic-reconstruction",
+      "notes": "should_not_trigger"
+    },
+    {
+      "id": "edge-01",
+      "type": "edge_case",
+      "prompt": "我假设用户会更喜欢深色模式，这个要怎么验证？",
+      "expected_behavior": "边界：这是产品假设而非科学假设，可调用但须说明它属'概括'类、需要 A/B 检验",
+      "notes": "edge_case"
+    },
+    {
+      "id": "edge-02",
+      "type": "edge_case",
+      "prompt": "牛顿的绝对时空是假设还是事实？",
+      "expected_behavior": "边界：应判为'被误当事实的约定'，不能简单归为概括",
+      "notes": "edge_case"
+    }
+  ]
+}

@@ -1,0 +1,421 @@
+schema_version: 1
+bundle_id: bundle.natural-science-classics
+book:
+  title: 自然科学经典导引（第三版）
+  author: 桑建平 主编（彭华 副主编；导引执笔 周祝红、祁宁、杜润蕾、王传毅、黄正华）
+  source_pack: 武汉大学出版社 2021 年第 3 版，十部西方科学经典节选 + 十篇编者导引
+  baseline_tag: nsc-2021-3e
+entry:
+  name: natural-science-classics
+  description: >-
+    用《自然科学经典导引》十篇编者导引提炼出的科学思维方法工具箱：判断一个主张算不算科学（划界）、
+    重建一段文本的论证链、体检一个理论体系的公理地基、给一条假设分类并决定该不该检验、
+    用自然选择五步解释适应现象并排除目的论/随机论/完美论误读、换参照系判断哪些量变哪些不变、
+    把"为了……"改写成机制。适合读科学经典、评科普说法、写文献综述、辨伪科学时使用。
+  core_principles:
+    - 先分类再作答：同一个"为什么"有四种合法答法，同一个"假设"有三类处置方式，答错类别比答错内容更致命
+    - 言必有据：每个结论只能用它之前已证的东西，偷用直觉或后文就是论证的洞
+    - 区分约定与经验：可自由更换、不受实验反驳的是约定；必须靠实验裁决的才是概括
+    - 变异随机、选择有方向：凡"为了适应而努力"的解释都已退回目的论
+    - 相关不等于因果：下层机制解释成功，不自动等于上层性质被解释
+    - 判界不判真假：说某主张"不是科学"不等于说它"是假的"
+  out_of_scope:
+    - 具体学科知识查询（公式、常数、密码子表、天文数据）
+    - 当代论文的实验设计与统计评审
+    - 临床诊断、用药与健康建议
+    - 对科学家生平的考据与人物评价
+    - 量子力学、宇宙学等原书未收录的领域
+  stop_conditions:
+    - 若输入只是一句无出处的转述（"某某说过"），先要求原文或出处，不要凭转述做结构分析
+    - 若判定需要原文但该段未核对（如亚里士多德宇宙论），标注"依导引转述"，不冒充原文
+    - 若问题落在原书未覆盖的领域（量子、宇宙学、当代意识理论），说明本书边界并停止套用
+router_entry:
+  name: nsc-classics
+  description: >-
+    《自然科学经典导引》蒸馏包的来源路由入口：当你不确定该用哪个具体方法，或问题横跨多个方法
+    （如"这套理论凭什么成立、又该不该信"）时进入，按意图表定位到对应能力卡。单点问题请直接用
+    对应能力（划界/论证重建/公理化/假设分类/自然选择/参照系/目的论替换）。
+promotion_budget: 8
+capabilities:
+  - capability_id: cap.nsc.sci-demarcation
+    revision: 1
+    status: active
+    slug: sci-demarcation
+    title: 科学划界
+    importance: critical
+    importance_rationale: 对应 task-01（critical）：全书开篇第一问，也是通识课首要教学目标；判错会导致"以今日学科划分判古人"与"把非科学读成假"两类系统性错误。
+    one_liner: 四标准试错 + 四要素核对 + 反辉格检验，判"属不属于科学"，不判"真假"。
+    intents:
+      - 判断某主张或实践算不算科学
+      - 判定是否为伪科学
+      - 评价古代研究是否属于科学
+      - 给一个学科或方法定位
+    keywords: [科学划界, 伪科学, 算不算科学, demarcation, pseudoscience, 反辉格, 中世纪, 占星术, 什么是科学]
+    also_read: [theory-change-evaluation, argument-reconstruction]
+    card: cards/sci-demarcation.md
+    frontmatter:
+      description: >-
+        当用户问"X 算不算科学""这是不是伪科学""古人那套算科学吗"时使用：先用四种常见标准试错，
+        再按四要素（描述自然的语言/探究方法/理论断言/判真标准）核对，最后做反辉格检验。
+        不用于判断某主张真假，也不用于评价论文质量。
+      tags: [demarcation, philosophy-of-science, history-of-science]
+    source_evidence:
+      - source_id: src-main-book
+        location: 书页 43–44、47–52（林德伯格导引与第一章）
+    promotion:
+      destination: promoted
+      gate:
+        independent_intent: true
+        independent_contract: true
+        independent_run: true
+        independent_reuse: true
+        independent_eval: true
+      notes: 用户常不提书名直接问"算不算科学"；有独立输入（对象+语境）与四选一输出契约。
+
+  - capability_id: cap.nsc.argument-reconstruction
+    revision: 1
+    status: active
+    slug: argument-reconstruction
+    title: 论证链重建
+    importance: critical
+    importance_rationale: 对应 task-02（critical）：编者两次示范同一方法（达尔文思想主线、克里克五步），是全书最可迁移的阅读技能。
+    one_liner: 主张—理由—隐含前提—结论与限度四栏表，第三栏是命门。
+    intents:
+      - 拆解一段文本的论证结构
+      - 找出论证中未说出的前提
+      - 复述他人观点而不失真
+      - 自检自己的论证是否跳步
+    keywords: [论证, 前提, 隐含假设, 逻辑结构, argument, premise, 偷换概念, 思想主线, 拆论证]
+    also_read: [axiomatic-reconstruction, teleology-to-mechanism]
+    card: cards/argument-reconstruction.md
+    frontmatter:
+      description: >-
+        当用户要拆解一段文本"到底论证了什么、靠不靠得住"、找隐含前提、或自检论证是否跳步时使用。
+        输出主张/理由/隐含前提/限度四栏表并指出最薄弱一环。不用于判断结论真假，也不用于评价数据可靠性。
+      tags: [argumentation, reading, critical-thinking]
+    source_evidence:
+      - source_id: src-main-book
+        location: 书页 160–164（达尔文导引）、271（克里克导引）
+    promotion:
+      destination: promoted
+      gate:
+        independent_intent: true
+        independent_contract: true
+        independent_run: true
+        independent_reuse: true
+        independent_eval: true
+      notes: 独立意图强（"帮我拆一下这篇"），输出为四栏表，可单测。
+
+  - capability_id: cap.nsc.axiomatic-reconstruction
+    revision: 1
+    status: active
+    slug: axiomatic-reconstruction
+    title: 公理化体系重建
+    importance: critical
+    importance_rationale: 对应 task-05（critical）：欧氏—牛顿范式贯穿全书，是"理论凭什么成立"的结构化体检表；规则 1–4 提供可操作的删减与裁决准则。
+    one_liner: 定义→公设→命题→检验四层，加依赖箭头与一处可替换约定。
+    intents:
+      - 找出一个理论体系的公理与前提
+      - 体检一套规则是否自洽
+      - 搭建自己的规则体系
+      - 理解经典原著的写作体例
+    keywords: [公理, 公设, 定义, 演绎, 体系, axiom, 不证自明, 欧几里得, 牛顿, 推理规则]
+    also_read: [hypothesis-triage, theory-change-evaluation]
+    card: cards/axiomatic-reconstruction.md
+    frontmatter:
+      description: >-
+        当用户想知道一套理论"地基是什么、哪一步没证明就用了"、要体检规则体系自洽性、或要自己搭一套
+        自洽规则时使用：列定义、列公理、排依赖、查言必有据、做替换实验、加检验层。
+        不用于判断前提事实真假，也不用于给未成体系的想法搭骨架。
+      tags: [axiomatics, structure, methodology]
+    source_evidence:
+      - source_id: src-main-book
+        location: 书页 355–359（几何原本导引）、79–82、105–109（原理导引与推理规则）
+    promotion:
+      destination: promoted
+      gate:
+        independent_intent: true
+        independent_contract: true
+        independent_run: true
+        independent_reuse: true
+        independent_eval: true
+      notes: 独立意图强（"这理论的公理是什么"），输出为骨架表+缺口清单。
+
+  - capability_id: cap.nsc.hypothesis-triage
+    revision: 1
+    status: active
+    slug: hypothesis-triage
+    title: 假设分类与处置
+    importance: critical
+    importance_rationale: 对应 task-06（critical）：第四编方法论核心；防止"拿实验检验约定"与"把约定当经验发现"两类范畴错误。
+    one_liner: 换掉它结论变不变——不变是中性，只能换不能判真假是约定，会变且须实验裁决是概括。
+    intents:
+      - 判断一条假设该不该做实验检验
+      - 区分设定与可检验断言
+      - 处理两种模型结果相同的选择困境
+      - 分清前提错还是框架换
+    keywords: [假设, 约定, 中性假设, 概括, 可检验, hypothesis, convention, 简单性, 证伪]
+    also_read: [axiomatic-reconstruction, theory-change-evaluation]
+    card: cards/hypothesis-triage.md
+    frontmatter:
+      description: >-
+        当用户纠结"这条假设能不能验证/该不该检验"、要区分设定与可检验断言、或面对"两种模型都对"
+        的选择时使用：按"换掉它结论变不变"三分类，给对应处置。不用于判断假设在事实上是否成立。
+      tags: [hypothesis, convention, epistemology]
+    source_evidence:
+      - source_id: src-main-book
+        location: 书页 396–400、429–448（科学与假设导引与原文）
+    promotion:
+      destination: promoted
+      gate:
+        independent_intent: true
+        independent_contract: true
+        independent_run: true
+        independent_reuse: true
+        independent_eval: true
+      notes: 独立意图强（"这能验证吗"），三分类输出可机械判定。
+
+  - capability_id: cap.nsc.natural-selection-explanation
+    revision: 1
+    status: active
+    slug: natural-selection-explanation
+    title: 自然选择解释
+    importance: critical
+    importance_rationale: 对应 task-07（critical）：全书最完整的一条可执行推理链，且演化论是误解率最高的科学理论。
+    one_liner: 变异→过量繁殖→生存斗争→差异存活→积累趋异，五步缺一不可，再走三道误读自检。
+    intents:
+      - 解释某生物性状为什么是这样
+      - 判断一个"适者生存"说法错在哪
+      - 用演化视角分析非生物系统
+      - 检查"精妙设计"论证是否为目的论
+    keywords: [自然选择, 演化, 进化论, 适应, 适者生存, natural selection, evolution, 目的论, 随机, 拉马克]
+    also_read: [teleology-to-mechanism, molecular-info-flow]
+    card: cards/natural-selection-explanation.md
+    frontmatter:
+      description: >-
+        当用户问"为什么会演化出X""这算自然选择吗""进化论怎么解释"或要指出演化论误读时使用：
+        填五步链条（变异/过量繁殖/生存斗争/差异存活/积累趋异）并做目的论、随机论、完美论三道自检。
+        不用于解释生命起源，也不用于单个个体一生的变化。
+      tags: [evolution, biology, explanation]
+    source_evidence:
+      - source_id: src-main-book
+        location: 书页 159–167（物种起源导引）、168–183（第 4 章原文）
+    promotion:
+      destination: promoted
+      gate:
+        independent_intent: true
+        independent_contract: true
+        independent_run: true
+        independent_reuse: true
+        independent_eval: true
+      notes: 独立意图最强的一条，输出为五步表+自检结论。
+
+  - capability_id: cap.nsc.reference-frame-invariance
+    revision: 1
+    status: active
+    slug: reference-frame-invariance
+    title: 参照系与不变量
+    importance: high
+    importance_rationale: 对应 task-09（high）：相对论思维的可操作核；也适用于非物理场景的"基准/口径"争论。
+    one_liner: 列量→两系各写→用两条原理判变/不变→只把不变量当实在→检查引力边界。
+    intents:
+      - 解释相对论悖论中谁真的变了
+      - 判断某结论是客观还是坐标系选择
+      - 确定一个定律的适用边界
+      - 把模糊概念改造成可测量概念
+    keywords: [参照系, 相对论, 同时性, 不变量, 尺缩钟慢, relativity, frame of reference, 双生子, 光速]
+    also_read: [hypothesis-triage, theory-change-evaluation]
+    card: cards/reference-frame-invariance.md
+    frontmatter:
+      description: >-
+        当用户讨论相对论悖论（双生子/尺缩钟慢）、争论"这是客观事实还是坐标系选择"、或要判断某结论
+        适用边界时使用：列量、两系各写、按两条原理判变与不变、指出真正客观的是什么、检查引力场边界。
+        不做数值求解，也不适用于强引力场的场方程推导。
+      tags: [relativity, invariance, physics]
+    source_evidence:
+      - source_id: src-main-book
+        location: 书页 111–117、127–131、153（浅说导引与原文）
+    promotion:
+      destination: promoted
+      gate:
+        independent_intent: true
+        independent_contract: true
+        independent_run: true
+        independent_reuse: true
+        independent_eval: true
+      notes: 独立意图明确（相对论悖论类提问），变/不变两栏可机械核对。
+
+  - capability_id: cap.nsc.teleology-to-mechanism
+    revision: 1
+    status: active
+    slug: teleology-to-mechanism
+    title: 目的论识别与机制替换
+    importance: high
+    importance_rationale: 对应 task-03（high）与 task-04（high）：四因说是"解释有四种答法"的分类工具，目的论替换是科学思维的关键转折。
+    one_liner: 先按四因分类"为什么"，再把"为了……"三步改写成"变异+压力+差异存活"。
+    intents:
+      - 判断一个解释是否为目的论
+      - 用四因说分析一个对象
+      - 把功能解释改写成机制解释
+      - 区分功能描述与目的断言
+    keywords: [四因, 目的论, 功能, 机制, teleology, 亚里士多德, 为了什么, 潜能, 因果]
+    also_read: [natural-selection-explanation, argument-reconstruction]
+    card: cards/teleology-to-mechanism.md
+    frontmatter:
+      description: >-
+        当用户问"这是不是目的论""为什么会有这个结构""四因说怎么用"，或要把"为了……"式解释改写
+        成机制时使用：先按四因分栏（形式/质料/始动/目的），再对目的表述做标记—追问—改写三步。
+        不用于无目的机械过程强填目的因，也不用于纯功能描述。
+      tags: [teleology, causation, explanation]
+    source_evidence:
+      - source_id: src-main-book
+        location: 书页 19–23（形而上学导引）、163（物种起源导引）
+    promotion:
+      destination: promoted
+      gate:
+        independent_intent: true
+        independent_contract: true
+        independent_run: true
+        independent_reuse: true
+        independent_eval: true
+      notes: 独立意图强（"这是不是目的论"），改写前后可对比判定。
+
+  - capability_id: cap.nsc.explanation-levels
+    revision: 1
+    status: active
+    slug: explanation-levels
+    title: 层次解释与还原论边界
+    importance: high
+    importance_rationale: 对应 task-08（high）与 task-12（medium）：给"用下层解释上层"的断言一套四步定位，防止把机制进展当体验解释。
+    one_liner: 定层→问能否推出→断点分类（缺数据/原则上推不出/相关无因果）→标易问题还是难问题。
+    intents:
+      - 判断"基因决定X""神经元就是意识"这类断言成立到哪一步
+      - 给跨层次研究问题定位
+      - 评估某学科是否已解释某现象
+      - 区分相关与因果
+    keywords: [还原论, 层次, 相关与因果, 难问题, NCC, reductionism, 意识, 机制, 解释层级]
+    also_read: [sci-demarcation, molecular-info-flow]
+    card: cards/explanation-levels.md
+    frontmatter:
+      description: >-
+        当用户问"这是相关还是因果""基因决定论成立吗""意识能被科学解释吗"或要评估某学科是否已解释
+        某现象时使用：定层、问下层能否推出上层、给断点分类、标易问题或难问题。
+        不判范畴归属，也不做实验技术细节评审。
+      tags: [reductionism, levels-of-explanation, consciousness]
+    source_evidence:
+      - source_id: src-main-book
+        location: 书页 222（DNA 导引）、267–275（惊人的假说导引）
+    promotion:
+      destination: router
+      gate:
+        independent_intent: true
+        independent_contract: true
+        independent_run: true
+        independent_reuse: false
+        independent_eval: true
+      notes: 独立意图偏弱（通常嵌在"这个断言成立吗"的评估任务里），与 sci-demarcation 触发面重叠；保留为能力卡，经来源路由入口可达。
+
+  - capability_id: cap.nsc.theory-change-evaluation
+    revision: 1
+    status: active
+    slug: theory-change-evaluation
+    title: 理论更替评价
+    importance: high
+    importance_rationale: 对应 task-10（high）：四栏评价表同时挡住"更精确所以更真"与"总被推翻所以无用"两种反向错误。
+    one_liner: 证据/约定/便利/遗留四栏并置，精确度只进证据栏，遗留栏必须写出具体保留物。
+    intents:
+      - 评价一次范式转换算不算进步
+      - 判断旧理论是否还有价值
+      - 讨论科学进步是什么
+      - 比较两套体系的优劣
+    keywords: [理论更替, 范式, 科学进步, 科学破产, paradigm, 精确度, 约定, 保留物]
+    also_read: [hypothesis-triage, sci-demarcation]
+    card: cards/theory-change-evaluation.md
+    frontmatter:
+      description: >-
+        当用户问"这算科学进步吗""旧理论被推翻还有什么价值""范式转换"时使用：填证据/约定/便利/遗留
+        四栏，指出这次更替的性质与旧理论保留了什么。若争的是"欧氏/非欧哪个更真"这类约定问题，
+        改用 hypothesis-triage；不用于评价当代单篇论文优劣，也不判哲学立场对错。
+      tags: [theory-change, progress, philosophy-of-science]
+    source_evidence:
+      - source_id: src-main-book
+        location: 书页 396–402（科学与假设导引）
+    promotion:
+      destination: router
+      gate:
+        independent_intent: true
+        independent_contract: true
+        independent_run: true
+        independent_reuse: false
+        independent_eval: true
+      notes: 与 sci-demarcation / hypothesis-triage 近邻，单独触发率低；保留为能力卡。
+
+  - capability_id: cap.nsc.molecular-info-flow
+    revision: 1
+    status: active
+    slug: molecular-info-flow
+    title: 分子信息流定位
+    importance: high
+    importance_rationale: 对应 task-11（high）：把"基因决定X"定位到传递/表达/变异某一节点，是生命编的机制层入口。
+    one_liner: 三问定位——传递（半保留复制）、表达（中心法则不回流）、变异（突变/重组/转座）。
+    intents:
+      - 解释某性状或疾病的分子基础
+      - 判断"后天获得能遗传"错在哪
+      - 区分突变与表达调控
+      - 理解分子生物学史的关键一步
+    keywords: [中心法则, 基因, 突变, 表达, 密码子, DNA, 遗传, 半保留复制, 冗余]
+    also_read: [natural-selection-explanation, explanation-levels]
+    card: cards/molecular-info-flow.md
+    frontmatter:
+      description: >-
+        当用户问"这是基因突变还是表达问题""获得性遗传为什么错""这个病是哪个环节出问题"时使用：
+        按传递/表达/变异三问定位到信息流节点，并检查是否隐含信息回流、是否因密码子冗余而沉默。
+        不用于临床诊断，也不做群体遗传学定量计算。
+      tags: [molecular-biology, central-dogma, genetics]
+    source_evidence:
+      - source_id: src-main-book
+        location: 书页 215–223（DNA 导引）
+    promotion:
+      destination: router
+      gate:
+        independent_intent: true
+        independent_contract: true
+        independent_run: true
+        independent_reuse: false
+        independent_eval: true
+      notes: 需要生命科学背景，触发面窄于 natural-selection-explanation；保留为能力卡。
+
+  - capability_id: cap.nsc.research-target-selection
+    revision: 1
+    status: active
+    slug: research-target-selection
+    title: 研究选题四问
+    importance: medium
+    importance_rationale: 无原书任务映射（12 项任务均为解释/判定类），但为沃森/克里克导引中可迁移的研究决策框架，跨书复用价值高。
+    one_liner: 超前/几年可突破/方法匹配/有可信竞争者，四项同时成立才动手。
+    intents:
+      - 判断一个课题值不值得做
+      - 在多个方向中排序
+      - 评估宏大目标是否可投入
+      - 为大问题找突破口
+    keywords: [选题, 研究目标, 课题, 突破口, research strategy, 值不值得做, 竞争]
+    also_read: [hypothesis-triage]
+    card: cards/research-target-selection.md
+    frontmatter:
+      description: >-
+        当用户要决定"这个课题值不值得做""先做哪个方向""怎么找突破口"时使用：按超前、几年内可突破、
+        方法匹配、有可信竞争者四问逐条判定，四项全过才动手，只过一项即判为冒险。
+        不用于已立项项目的进度管理，也不判科学问题本身的重要性。
+      tags: [research-strategy, decision, prioritization]
+    source_evidence:
+      - source_id: src-main-book
+        location: 书页 215–219（DNA 导引）、271、291（惊人的假说导引）
+    promotion:
+      destination: router
+      gate:
+        independent_intent: true
+        independent_contract: true
+        independent_run: true
+        independent_reuse: false
+        independent_eval: false
+      notes: 无原书任务映射，评测用例只能自拟；保留为能力卡，经来源路由入口可达。

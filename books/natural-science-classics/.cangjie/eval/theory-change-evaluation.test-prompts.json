@@ -1,0 +1,55 @@
+{
+  "skill": "theory-change-evaluation",
+  "version": "0.1.0",
+  "test_cases": [
+    {
+      "id": "should-trigger-01",
+      "type": "should_trigger",
+      "prompt": "牛顿被爱因斯坦推翻了吗？那牛顿力学还有必要学吗",
+      "expected_behavior": "调用 theory-change-evaluation，四栏评价并说明旧理论保留物",
+      "notes": "should_trigger"
+    },
+    {
+      "id": "should-trigger-02",
+      "type": "should_trigger",
+      "prompt": "地心说被日心说取代，是因为日心说更精确吗？",
+      "expected_behavior": "调用 theory-change-evaluation，指出早期日心说误差不更小，精确度不能判体系",
+      "notes": "should_trigger"
+    },
+    {
+      "id": "should-trigger-03",
+      "type": "should_trigger",
+      "prompt": "科学理论总在被推翻，是不是说明科学不可信",
+      "expected_behavior": "调用 theory-change-evaluation，命名'科学破产论'并给反驳",
+      "notes": "should_trigger"
+    },
+    {
+      "id": "should-not-trigger-01",
+      "type": "should_not_trigger",
+      "prompt": "相对论是哪一年提出的？",
+      "expected_behavior": "纯事实查询",
+      "notes": "should_not_trigger"
+    },
+    {
+      "id": "should-not-trigger-02",
+      "type": "should_not_trigger",
+      "prompt": "这条假设该算约定还是概括？",
+      "expected_behavior": "属假设分类，应触发 hypothesis-triage",
+      "notes": "should_not_trigger"
+    },
+    {
+      "id": "edge-01",
+      "type": "edge_case",
+      "prompt": "燃素说被推翻，那它算不算科学",
+      "expected_behavior": "边界：先判范畴（sci-demarcation）还是先判更替（本 skill）？应说明这是两问，本 skill 只答'更替性质与保留物'",
+      "notes": "edge_case"
+    },
+    {
+      "id": "edge-02",
+      "type": "edge_case",
+      "prompt": "库恩说不同范式不可通约，那还怎么比较优劣",
+      "expected_behavior": "边界：书中只提及一句，应声明依据不足，只能给四栏框架不能替库恩作答",
+      "notes": "edge_case"
+    }
+  ]
+}

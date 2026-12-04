@@ -1,0 +1,55 @@
+{
+  "skill": "axiomatic-reconstruction",
+  "version": "0.1.0",
+  "test_cases": [
+    {
+      "id": "should-trigger-01",
+      "type": "should_trigger",
+      "prompt": "欧几里得的公理化体系到底是怎么搭起来的？",
+      "expected_behavior": "调用 axiomatic-reconstruction，给定义—公设—命题—检验四层与依赖箭头",
+      "notes": "should_trigger"
+    },
+    {
+      "id": "should-trigger-02",
+      "type": "should_trigger",
+      "prompt": "我想给团队写一套自洽的评审规则，先定什么后定什么？",
+      "expected_behavior": "调用 axiomatic-reconstruction，先列定义与公理，再排依赖",
+      "notes": "should_trigger"
+    },
+    {
+      "id": "should-trigger-03",
+      "type": "should_trigger",
+      "prompt": "这套理论的公理是什么？哪一步是没证明就用的？",
+      "expected_behavior": "调用 axiomatic-reconstruction，做言必有据核对并给缺口清单",
+      "notes": "should_trigger"
+    },
+    {
+      "id": "should-not-trigger-01",
+      "type": "should_not_trigger",
+      "prompt": "勾股定理怎么证明？给我一个证明过程",
+      "expected_behavior": "纯数学求解，不是体系结构体检",
+      "notes": "should_not_trigger"
+    },
+    {
+      "id": "should-not-trigger-02",
+      "type": "should_not_trigger",
+      "prompt": "这条假设该不该做实验检验？",
+      "expected_behavior": "属假设分类，应触发 hypothesis-triage",
+      "notes": "should_not_trigger"
+    },
+    {
+      "id": "edge-01",
+      "type": "edge_case",
+      "prompt": "法律体系是不是一个公理化体系？",
+      "expected_behavior": "边界：可调用，但须标注'法律公理多为约定'，不能按'不证自明'处理",
+      "notes": "edge_case"
+    },
+    {
+      "id": "edge-02",
+      "type": "edge_case",
+      "prompt": "达尔文的《物种起源》是公理化写作吗？",
+      "expected_behavior": "边界：应判定'不是'并说明理由，改走 argument-reconstruction，而不是硬套四层",
+      "notes": "edge_case"
+    }
+  ]
+}

@@ -1,0 +1,541 @@
+{
+ "p01": {
+  "skill": "axiomatic-reconstruction",
+  "id": "should-trigger-03",
+  "type": "should_trigger",
+  "prompt": "这套理论的公理是什么？哪一步是没证明就用的？",
+  "expected": "调用 axiomatic-reconstruction，做言必有据核对并给缺口清单"
+ },
+ "p02": {
+  "skill": "sci-demarcation",
+  "id": "should-not-trigger-02",
+  "type": "should_not_trigger",
+  "prompt": "这篇论文的样本量只有 12 个，统计上站得住吗？",
+  "expected": "属实验设计与统计评审，不在本 skill 范围"
+ },
+ "p03": {
+  "skill": "theory-change-evaluation",
+  "id": "should-not-trigger-02",
+  "type": "should_not_trigger",
+  "prompt": "这条假设该算约定还是概括？",
+  "expected": "属假设分类，应触发 hypothesis-triage"
+ },
+ "p04": {
+  "skill": "argument-reconstruction",
+  "id": "edge-02",
+  "type": "edge_case",
+  "prompt": "帮我总结一下这本书讲了什么",
+  "expected": "边界：摘要任务，不应输出四栏表；若用户接着问'它怎么论证的'才触发"
+ },
+ "p05": {
+  "skill": "sci-demarcation",
+  "id": "edge-01",
+  "type": "edge_case",
+  "prompt": "心理学算科学吗？",
+  "expected": "边界：应调用 sci-demarcation，但结论须区分'学科整体'与'其中某些分支'，不能一刀切"
+ },
+ "p06": {
+  "skill": "reference-frame-invariance",
+  "id": "should-trigger-02",
+  "type": "should_trigger",
+  "prompt": "为什么说'同时'是相对的？",
+  "expected": "调用 reference-frame-invariance，用闪电/车厢场景说明同时性随系变"
+ },
+ "p07": {
+  "skill": "theory-change-evaluation",
+  "id": "edge-02",
+  "type": "edge_case",
+  "prompt": "库恩说不同范式不可通约，那还怎么比较优劣",
+  "expected": "边界：书中只提及一句，应声明依据不足，只能给四栏框架不能替库恩作答"
+ },
+ "p08": {
+  "skill": "teleology-to-mechanism",
+  "id": "edge-01",
+  "type": "edge_case",
+  "prompt": "公司的这个部门存在是为了什么？",
+  "expected": "边界：可调用，但须先确认是否存在设计者与意图，人类组织的目的因可以合法使用"
+ },
+ "p09": {
+  "skill": "argument-reconstruction",
+  "id": "should-not-trigger-01",
+  "type": "should_not_trigger",
+  "prompt": "这段话翻译成英文怎么说",
+  "expected": "纯翻译任务，不涉及论证结构"
+ },
+ "p10": {
+  "skill": "molecular-info-flow",
+  "id": "edge-01",
+  "type": "edge_case",
+  "prompt": "表观遗传是不是推翻了中心法则",
+  "expected": "边界：可调用，但须说明表观修饰影响表达而非信息从蛋白回流，中心法则未被推翻"
+ },
+ "p11": {
+  "skill": "research-target-selection",
+  "id": "should-trigger-01",
+  "type": "should_trigger",
+  "prompt": "我在纠结要不要做'用大模型解释意识'这个课题",
+  "expected": "调用 research-target-selection，四问逐条判定并给结论"
+ },
+ "p12": {
+  "skill": "hypothesis-triage",
+  "id": "should-trigger-01",
+  "type": "should_trigger",
+  "prompt": "这个假设我到底要不要设计实验去验证？",
+  "expected": "调用 hypothesis-triage，按'换掉它结论变不变'三分类后给处置"
+ },
+ "p13": {
+  "skill": "hypothesis-triage",
+  "id": "edge-02",
+  "type": "edge_case",
+  "prompt": "牛顿的绝对时空是假设还是事实？",
+  "expected": "边界：应判为'被误当事实的约定'，不能简单归为概括"
+ },
+ "p14": {
+  "skill": "sci-demarcation",
+  "id": "should-trigger-01",
+  "type": "should_trigger",
+  "prompt": "中医的经络学说算不算科学？",
+  "expected": "调用 sci-demarcation，按四标准试错 + 四要素核对给四选一结论，而不是直接下'伪科学'判断"
+ },
+ "p15": {
+  "skill": "axiomatic-reconstruction",
+  "id": "edge-02",
+  "type": "edge_case",
+  "prompt": "达尔文的《物种起源》是公理化写作吗？",
+  "expected": "边界：应判定'不是'并说明理由，改走 argument-reconstruction，而不是硬套四层"
+ },
+ "p16": {
+  "skill": "sci-demarcation",
+  "id": "should-trigger-03",
+  "type": "should_trigger",
+  "prompt": "中世纪那一千年到底有没有科学？是不是科学黑暗期？",
+  "expected": "调用 sci-demarcation，做反辉格检验，把'连续还是断裂'当经验问题"
+ },
+ "p17": {
+  "skill": "molecular-info-flow",
+  "id": "should-trigger-03",
+  "type": "should_trigger",
+  "prompt": "同样是这个基因，为什么两个人表型不一样？",
+  "expected": "调用 molecular-info-flow，定位到表达/调控节点而非突变"
+ },
+ "p18": {
+  "skill": "natural-selection-explanation",
+  "id": "should-not-trigger-01",
+  "type": "should_not_trigger",
+  "prompt": "帮我查一下达尔文是哪年去世的",
+  "expected": "纯事实查询"
+ },
+ "p19": {
+  "skill": "research-target-selection",
+  "id": "should-not-trigger-01",
+  "type": "should_not_trigger",
+  "prompt": "这个项目现在延期了，怎么排期",
+  "expected": "属项目管理，不是选题判断"
+ },
+ "p20": {
+  "skill": "explanation-levels",
+  "id": "edge-01",
+  "type": "edge_case",
+  "prompt": "AI 已经能通过图灵测试了，它是不是有意识了",
+  "expected": "边界：可调用，但须说明图灵测试测的是行为不可区分性，不构成主观感受的证据"
+ },
+ "p21": {
+  "skill": "teleology-to-mechanism",
+  "id": "should-trigger-03",
+  "type": "should_trigger",
+  "prompt": "心脏的功能是泵血，这算目的论吗？",
+  "expected": "调用 teleology-to-mechanism，区分功能描述与目的断言"
+ },
+ "p22": {
+  "skill": "explanation-levels",
+  "id": "edge-02",
+  "type": "edge_case",
+  "prompt": "抑郁症是大脑化学物质失衡造成的，这话对吗",
+  "expected": "边界：应调用并指出这是'缺数据'型断点，不是原则上推不出"
+ },
+ "p23": {
+  "skill": "explanation-levels",
+  "id": "should-trigger-02",
+  "type": "should_trigger",
+  "prompt": "神经元的活动就是意识，这算解释了吗？",
+  "expected": "调用 explanation-levels，区分易问题与难问题，指出相关≠因果"
+ },
+ "p24": {
+  "skill": "molecular-info-flow",
+  "id": "should-trigger-01",
+  "type": "should_trigger",
+  "prompt": "镰状细胞贫血在分子层面到底发生了什么？",
+  "expected": "调用 molecular-info-flow，按传递/表达/变异三问定位到点突变"
+ },
+ "p25": {
+  "skill": "axiomatic-reconstruction",
+  "id": "should-trigger-01",
+  "type": "should_trigger",
+  "prompt": "欧几里得的公理化体系到底是怎么搭起来的？",
+  "expected": "调用 axiomatic-reconstruction，给定义—公设—命题—检验四层与依赖箭头"
+ },
+ "p26": {
+  "skill": "research-target-selection",
+  "id": "should-trigger-03",
+  "type": "should_trigger",
+  "prompt": "怎么给一个太大的问题找个能做的突破口？",
+  "expected": "调用 research-target-selection，用'集中打最薄弱一点'给突破口"
+ },
+ "p27": {
+  "skill": "research-target-selection",
+  "id": "edge-01",
+  "type": "edge_case",
+  "prompt": "导师让我做一个十年才可能出结果的方向，我该不该接",
+  "expected": "边界：可调用，但须指出'十年'不满足'几年内可突破'，并给改做子问题的建议"
+ },
+ "p28": {
+  "skill": "natural-selection-explanation",
+  "id": "edge-02",
+  "type": "edge_case",
+  "prompt": "某个性状看起来完全没用，进化论怎么解释",
+  "expected": "边界：应调用并指出'无用也无害的变异不受选择'，不能硬套适应解释"
+ },
+ "p29": {
+  "skill": "molecular-info-flow",
+  "id": "edge-02",
+  "type": "edge_case",
+  "prompt": "这个突变会不会致病",
+  "expected": "边界：可调用做机制定位，但须声明不做临床判断，需专业检测"
+ },
+ "p30": {
+  "skill": "teleology-to-mechanism",
+  "id": "should-not-trigger-01",
+  "type": "should_not_trigger",
+  "prompt": "心脏的结构是怎样的？",
+  "expected": "纯解剖知识查询"
+ },
+ "p31": {
+  "skill": "teleology-to-mechanism",
+  "id": "should-trigger-01",
+  "type": "should_trigger",
+  "prompt": "这句话'植物为了获得更多阳光而向上生长'有问题吗？",
+  "expected": "调用 teleology-to-mechanism，标记—追问—改写三步"
+ },
+ "p32": {
+  "skill": "axiomatic-reconstruction",
+  "id": "should-trigger-02",
+  "type": "should_trigger",
+  "prompt": "我想给团队写一套自洽的评审规则，先定什么后定什么？",
+  "expected": "调用 axiomatic-reconstruction，先列定义与公理，再排依赖"
+ },
+ "p33": {
+  "skill": "explanation-levels",
+  "id": "should-trigger-01",
+  "type": "should_trigger",
+  "prompt": "说'某个基因决定了一个人的冒险倾向'，这话成立吗？",
+  "expected": "调用 explanation-levels，定层、问能否推出、给断点分类"
+ },
+ "p34": {
+  "skill": "research-target-selection",
+  "id": "should-trigger-02",
+  "type": "should_trigger",
+  "prompt": "手上三个方向，先做哪个？",
+  "expected": "调用 research-target-selection，按超前/可突破/方法匹配/竞争者排序"
+ },
+ "p35": {
+  "skill": "research-target-selection",
+  "id": "edge-02",
+  "type": "edge_case",
+  "prompt": "这个方向没人做，是不是机会",
+  "expected": "边界：应调用并指出'没人做且没人关心'是劝退信号，不是机会"
+ },
+ "p36": {
+  "skill": "natural-selection-explanation",
+  "id": "should-not-trigger-02",
+  "type": "should_not_trigger",
+  "prompt": "第一个生命细胞是怎么从无机物产生的？",
+  "expected": "生命起源问题，达尔文未讨论，不应套自然选择（问题域错配）"
+ },
+ "p37": {
+  "skill": "explanation-levels",
+  "id": "should-trigger-03",
+  "type": "should_trigger",
+  "prompt": "怎么判断一个跨层次的研究结论是不是过度解释了？",
+  "expected": "调用 explanation-levels，给四步定位"
+ },
+ "p38": {
+  "skill": "sci-demarcation",
+  "id": "edge-01",
+  "type": "edge_case",
+  "prompt": "燃素说被推翻，那它算不算科学",
+  "expected": "调用 sci-demarcation（字面是划界问题），并在结论中说明这是两问：范畴判定与更替评价"
+ },
+ "p39": {
+  "skill": "argument-reconstruction",
+  "id": "edge-01",
+  "type": "edge_case",
+  "prompt": "他引用了三个诺奖得主的话来支持自己的观点，这论证成立吗",
+  "expected": "边界：可调用，但须说明'权威'只是理由的一种类型，不等于论证成立"
+ },
+ "p40": {
+  "skill": "reference-frame-invariance",
+  "id": "edge-02",
+  "type": "edge_case",
+  "prompt": "汇率用美元标价还是人民币标价，哪个更真实？",
+  "expected": "边界：非物理场景的类比，可调用'变/不变'框架，但须声明这是类比不是相对论"
+ },
+ "p41": {
+  "skill": "reference-frame-invariance",
+  "id": "should-not-trigger-02",
+  "type": "should_not_trigger",
+  "prompt": "帮我推导一下爱因斯坦场方程",
+  "expected": "超出原书范围，属场方程推导，不应套用本 skill 的定性框架"
+ },
+ "p42": {
+  "skill": "teleology-to-mechanism",
+  "id": "should-trigger-02",
+  "type": "should_trigger",
+  "prompt": "亚里士多德的四因说怎么用来分析一个对象？",
+  "expected": "调用 teleology-to-mechanism，给四栏表并标主导因"
+ },
+ "p43": {
+  "skill": "molecular-info-flow",
+  "id": "should-not-trigger-01",
+  "type": "should_not_trigger",
+  "prompt": "DNA 是谁发现的？",
+  "expected": "纯科学史事实查询"
+ },
+ "p44": {
+  "skill": "theory-change-evaluation",
+  "id": "should-not-trigger-01",
+  "type": "should_not_trigger",
+  "prompt": "相对论是哪一年提出的？",
+  "expected": "纯事实查询"
+ },
+ "p45": {
+  "skill": "explanation-levels",
+  "id": "should-not-trigger-01",
+  "type": "should_not_trigger",
+  "prompt": "大脑皮层分几个叶？",
+  "expected": "纯解剖知识"
+ },
+ "p46": {
+  "skill": "explanation-levels",
+  "id": "should-not-trigger-02",
+  "type": "should_not_trigger",
+  "prompt": "中医的经络学说算不算科学？",
+  "expected": "属划界问题，应触发 sci-demarcation"
+ },
+ "p47": {
+  "skill": "natural-selection-explanation",
+  "id": "should-trigger-02",
+  "type": "should_trigger",
+  "prompt": "适者生存是不是就是弱肉强食？",
+  "expected": "调用 natural-selection-explanation，纠正'强者生存'误读，说明适应是相对环境的繁殖成功率"
+ },
+ "p48": {
+  "skill": "research-target-selection",
+  "id": "should-not-trigger-02",
+  "type": "should_not_trigger",
+  "prompt": "帮我写一份课题申报书的立项依据",
+  "expected": "属写作任务，不是选题判定"
+ },
+ "p49": {
+  "skill": "theory-change-evaluation",
+  "id": "should-trigger-01",
+  "type": "should_trigger",
+  "prompt": "牛顿被爱因斯坦推翻了吗？那牛顿力学还有必要学吗",
+  "expected": "调用 theory-change-evaluation，四栏评价并说明旧理论保留物"
+ },
+ "p50": {
+  "skill": "hypothesis-triage",
+  "id": "should-not-trigger-02",
+  "type": "should_not_trigger",
+  "prompt": "这个理论体系的地基有哪些？",
+  "expected": "属体系体检，应触发 axiomatic-reconstruction"
+ },
+ "p51": {
+  "skill": "natural-selection-explanation",
+  "id": "should-trigger-01",
+  "type": "should_trigger",
+  "prompt": "为什么会长出这么长的脖子？进化论怎么解释长颈鹿",
+  "expected": "调用 natural-selection-explanation，填五步链条并做三道误读自检"
+ },
+ "p52": {
+  "skill": "molecular-info-flow",
+  "id": "should-not-trigger-02",
+  "type": "should_not_trigger",
+  "prompt": "这个性状为什么会被自然选择保留下来？",
+  "expected": "属选择层问题，应触发 natural-selection-explanation"
+ },
+ "p53": {
+  "skill": "molecular-info-flow",
+  "id": "should-trigger-02",
+  "type": "should_trigger",
+  "prompt": "为什么'练出来的肌肉会遗传给孩子'是错的？",
+  "expected": "调用 molecular-info-flow，用中心法则的信息不回流说明"
+ },
+ "p54": {
+  "skill": "argument-reconstruction",
+  "id": "should-trigger-01",
+  "type": "should_trigger",
+  "prompt": "帮我把这篇文章的论证拆一下，我总觉得它结论很硬但理由很软",
+  "expected": "调用 argument-reconstruction，输出四栏表并指出最薄弱一环"
+ },
+ "p55": {
+  "skill": "sci-demarcation",
+  "id": "should-not-trigger-01",
+  "type": "should_not_trigger",
+  "prompt": "帮我查一下 DNA 双螺旋的螺距是多少纳米",
+  "expected": "纯信息查询，不应调用任何方法类 skill"
+ },
+ "p56": {
+  "skill": "hypothesis-triage",
+  "id": "should-not-trigger-01",
+  "type": "should_not_trigger",
+  "prompt": "帮我算一下这个回归的置信区间",
+  "expected": "纯统计计算，不涉及假设分类"
+ },
+ "p57": {
+  "skill": "reference-frame-invariance",
+  "id": "should-trigger-03",
+  "type": "should_trigger",
+  "prompt": "这个结论是客观事实还是我们选的坐标系造成的？",
+  "expected": "调用 reference-frame-invariance，区分变量与不变量"
+ },
+ "p58": {
+  "skill": "axiomatic-reconstruction",
+  "id": "should-not-trigger-02",
+  "type": "should_not_trigger",
+  "prompt": "这条假设该不该做实验检验？",
+  "expected": "属假设分类，应触发 hypothesis-triage"
+ },
+ "p59": {
+  "skill": "hypothesis-triage",
+  "id": "should-trigger-03",
+  "type": "should_trigger",
+  "prompt": "为什么说欧氏几何和非欧几何没有哪个更真？",
+  "expected": "调用 hypothesis-triage，判为约定，只论便利不论真假"
+ },
+ "p60": {
+  "skill": "natural-selection-explanation",
+  "id": "should-trigger-03",
+  "type": "should_trigger",
+  "prompt": "有人说眼睛这么精密一定是被设计出来的，怎么反驳",
+  "expected": "调用 natural-selection-explanation，识别目的论并给机制改写"
+ },
+ "p61": {
+  "skill": "sci-demarcation",
+  "id": "should-trigger-02",
+  "type": "should_trigger",
+  "prompt": "占星术有一套完整的理论体系，那它算科学吗？",
+  "expected": "调用 sci-demarcation，指出'有理论'不足以判为科学"
+ },
+ "p62": {
+  "skill": "argument-reconstruction",
+  "id": "should-not-trigger-02",
+  "type": "should_not_trigger",
+  "prompt": "帮我判断这篇论文的实验数据有没有造假",
+  "expected": "属数据核查，不是论证结构分析"
+ },
+ "p63": {
+  "skill": "natural-selection-explanation",
+  "id": "edge-01",
+  "type": "edge_case",
+  "prompt": "算法里的'适者生存'和生物学的是一回事吗",
+  "expected": "边界：可调用做类比，但须明确算法选择是有人工适应度函数的目的性过程，与自然选择机制不同"
+ },
+ "p64": {
+  "skill": "teleology-to-mechanism",
+  "id": "edge-02",
+  "type": "edge_case",
+  "prompt": "生态系统会自动趋于平衡，这是不是一种目的",
+  "expected": "边界：应判为投影（无意图主体），改写为负反馈机制"
+ },
+ "p65": {
+  "skill": "argument-reconstruction",
+  "id": "should-trigger-03",
+  "type": "should_trigger",
+  "prompt": "我要在组会上复述这篇论文的核心论证，怎么讲才不漏",
+  "expected": "调用 argument-reconstruction，先压主张再切推理步"
+ },
+ "p66": {
+  "skill": "reference-frame-invariance",
+  "id": "should-trigger-01",
+  "type": "should_trigger",
+  "prompt": "双生子佯谬里到底谁变老了？",
+  "expected": "调用 reference-frame-invariance，列量分栏并用两条原理判定，指出加速方破对称"
+ },
+ "p67": {
+  "skill": "theory-change-evaluation",
+  "id": "should-trigger-02",
+  "type": "should_trigger",
+  "prompt": "地心说被日心说取代，是因为日心说更精确吗？",
+  "expected": "调用 theory-change-evaluation，指出早期日心说误差不更小，精确度不能判体系"
+ },
+ "p68": {
+  "skill": "reference-frame-invariance",
+  "id": "edge-01",
+  "type": "edge_case",
+  "prompt": "GPS 卫星上的钟为什么会变慢？",
+  "expected": "边界：可调用，但须指出引力场不可忽略，狭义只能给量级，需广义修正"
+ },
+ "p69": {
+  "skill": "theory-change-evaluation",
+  "id": "should-trigger-03",
+  "type": "should_trigger",
+  "prompt": "科学理论总在被推翻，是不是说明科学不可信",
+  "expected": "调用 theory-change-evaluation，命名'科学破产论'并给反驳"
+ },
+ "p70": {
+  "skill": "teleology-to-mechanism",
+  "id": "should-not-trigger-02",
+  "type": "should_not_trigger",
+  "prompt": "这个论证的隐含前提是什么？",
+  "expected": "属论证结构分析，应触发 argument-reconstruction"
+ },
+ "p71": {
+  "skill": "axiomatic-reconstruction",
+  "id": "edge-01",
+  "type": "edge_case",
+  "prompt": "法律体系是不是一个公理化体系？",
+  "expected": "边界：可调用，但须标注'法律公理多为约定'，不能按'不证自明'处理"
+ },
+ "p72": {
+  "skill": "hypothesis-triage",
+  "id": "should-trigger-02",
+  "type": "should_trigger",
+  "prompt": "两种建模方式结果完全一样，我该选哪个？",
+  "expected": "调用 hypothesis-triage，判为中性假设，按便利性选"
+ },
+ "p73": {
+  "skill": "hypothesis-triage",
+  "id": "edge-01",
+  "type": "edge_case",
+  "prompt": "我假设用户会更喜欢深色模式，这个要怎么验证？",
+  "expected": "边界：这是产品假设而非科学假设，可调用但须说明它属'概括'类、需要 A/B 检验"
+ },
+ "p74": {
+  "skill": "axiomatic-reconstruction",
+  "id": "should-not-trigger-01",
+  "type": "should_not_trigger",
+  "prompt": "勾股定理怎么证明？给我一个证明过程",
+  "expected": "纯数学求解，不是体系结构体检"
+ },
+ "p75": {
+  "skill": "reference-frame-invariance",
+  "id": "should-not-trigger-01",
+  "type": "should_not_trigger",
+  "prompt": "光速是多少？",
+  "expected": "纯常数查询"
+ },
+ "p76": {
+  "skill": "argument-reconstruction",
+  "id": "should-trigger-02",
+  "type": "should_trigger",
+  "prompt": "他这段话里有没有没说出来的前提？",
+  "expected": "调用 argument-reconstruction，重点填'隐含前提'栏"
+ },
+ "p77": {
+  "skill": "sci-demarcation",
+  "id": "edge-02",
+  "type": "edge_case",
+  "prompt": "我们公司这套 OKR 管理法算不算科学？",
+  "expected": "边界：可调用，但须先说明'科学'与'有效管理方法'是两个问题，避免范畴混淆"
+ }
+}

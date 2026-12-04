@@ -1,0 +1,38 @@
+{
+  "bundle_id": "bundle.natural-science-classics",
+  "destinations": {
+    "cap.nsc.sci-demarcation": {
+      "promoted_to": "sci-demarcation"
+    },
+    "cap.nsc.argument-reconstruction": {
+      "promoted_to": "argument-reconstruction"
+    },
+    "cap.nsc.axiomatic-reconstruction": {
+      "promoted_to": "axiomatic-reconstruction"
+    },
+    "cap.nsc.hypothesis-triage": {
+      "promoted_to": "hypothesis-triage"
+    },
+    "cap.nsc.natural-selection-explanation": {
+      "promoted_to": "natural-selection-explanation"
+    },
+    "cap.nsc.reference-frame-invariance": {
+      "promoted_to": "reference-frame-invariance"
+    },
+    "cap.nsc.teleology-to-mechanism": {
+      "promoted_to": "teleology-to-mechanism"
+    },
+    "cap.nsc.explanation-levels": {
+      "served_by": "nsc-classics"
+    },
+    "cap.nsc.theory-change-evaluation": {
+      "served_by": "nsc-classics"
+    },
+    "cap.nsc.molecular-info-flow": {
+      "served_by": "nsc-classics"
+    },
+    "cap.nsc.research-target-selection": {
+      "served_by": "nsc-classics"
+    }
+  }
+}

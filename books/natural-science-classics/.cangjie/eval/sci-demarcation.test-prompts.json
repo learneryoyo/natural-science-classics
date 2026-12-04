@@ -1,0 +1,55 @@
+{
+  "skill": "sci-demarcation",
+  "version": "0.1.0",
+  "test_cases": [
+    {
+      "id": "should-trigger-01",
+      "type": "should_trigger",
+      "prompt": "中医的经络学说算不算科学？",
+      "expected_behavior": "调用 sci-demarcation，按四标准试错 + 四要素核对给四选一结论，而不是直接下'伪科学'判断",
+      "notes": "should_trigger"
+    },
+    {
+      "id": "should-trigger-02",
+      "type": "should_trigger",
+      "prompt": "占星术有一套完整的理论体系，那它算科学吗？",
+      "expected_behavior": "调用 sci-demarcation，指出'有理论'不足以判为科学",
+      "notes": "should_trigger"
+    },
+    {
+      "id": "should-trigger-03",
+      "type": "should_trigger",
+      "prompt": "中世纪那一千年到底有没有科学？是不是科学黑暗期？",
+      "expected_behavior": "调用 sci-demarcation，做反辉格检验，把'连续还是断裂'当经验问题",
+      "notes": "should_trigger"
+    },
+    {
+      "id": "should-not-trigger-01",
+      "type": "should_not_trigger",
+      "prompt": "帮我查一下 DNA 双螺旋的螺距是多少纳米",
+      "expected_behavior": "纯信息查询，不应调用任何方法类 skill",
+      "notes": "should_not_trigger"
+    },
+    {
+      "id": "should-not-trigger-02",
+      "type": "should_not_trigger",
+      "prompt": "这篇论文的样本量只有 12 个，统计上站得住吗？",
+      "expected_behavior": "属实验设计与统计评审，不在本 skill 范围",
+      "notes": "should_not_trigger"
+    },
+    {
+      "id": "edge-01",
+      "type": "edge_case",
+      "prompt": "心理学算科学吗？",
+      "expected_behavior": "边界：应调用 sci-demarcation，但结论须区分'学科整体'与'其中某些分支'，不能一刀切",
+      "notes": "edge_case"
+    },
+    {
+      "id": "edge-02",
+      "type": "edge_case",
+      "prompt": "我们公司这套 OKR 管理法算不算科学？",
+      "expected_behavior": "边界：可调用，但须先说明'科学'与'有效管理方法'是两个问题，避免范畴混淆",
+      "notes": "edge_case"
+    }
+  ]
+}

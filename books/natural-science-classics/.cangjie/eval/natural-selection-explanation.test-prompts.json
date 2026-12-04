@@ -1,0 +1,55 @@
+{
+  "skill": "natural-selection-explanation",
+  "version": "0.1.0",
+  "test_cases": [
+    {
+      "id": "should-trigger-01",
+      "type": "should_trigger",
+      "prompt": "为什么会长出这么长的脖子？进化论怎么解释长颈鹿",
+      "expected_behavior": "调用 natural-selection-explanation，填五步链条并做三道误读自检",
+      "notes": "should_trigger"
+    },
+    {
+      "id": "should-trigger-02",
+      "type": "should_trigger",
+      "prompt": "适者生存是不是就是弱肉强食？",
+      "expected_behavior": "调用 natural-selection-explanation，纠正'强者生存'误读，说明适应是相对环境的繁殖成功率",
+      "notes": "should_trigger"
+    },
+    {
+      "id": "should-trigger-03",
+      "type": "should_trigger",
+      "prompt": "有人说眼睛这么精密一定是被设计出来的，怎么反驳",
+      "expected_behavior": "调用 natural-selection-explanation，识别目的论并给机制改写",
+      "notes": "should_trigger"
+    },
+    {
+      "id": "should-not-trigger-01",
+      "type": "should_not_trigger",
+      "prompt": "帮我查一下达尔文是哪年去世的",
+      "expected_behavior": "纯事实查询",
+      "notes": "should_not_trigger"
+    },
+    {
+      "id": "should-not-trigger-02",
+      "type": "should_not_trigger",
+      "prompt": "第一个生命细胞是怎么从无机物产生的？",
+      "expected_behavior": "生命起源问题，达尔文未讨论，不应套自然选择（问题域错配）",
+      "notes": "should_not_trigger"
+    },
+    {
+      "id": "edge-01",
+      "type": "edge_case",
+      "prompt": "算法里的'适者生存'和生物学的是一回事吗",
+      "expected_behavior": "边界：可调用做类比，但须明确算法选择是有人工适应度函数的目的性过程，与自然选择机制不同",
+      "notes": "edge_case"
+    },
+    {
+      "id": "edge-02",
+      "type": "edge_case",
+      "prompt": "某个性状看起来完全没用，进化论怎么解释",
+      "expected_behavior": "边界：应调用并指出'无用也无害的变异不受选择'，不能硬套适应解释",
+      "notes": "edge_case"
+    }
+  ]
+}

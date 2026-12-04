@@ -1,0 +1,55 @@
+{
+  "skill": "research-target-selection",
+  "version": "0.1.0",
+  "test_cases": [
+    {
+      "id": "should-trigger-01",
+      "type": "should_trigger",
+      "prompt": "我在纠结要不要做'用大模型解释意识'这个课题",
+      "expected_behavior": "调用 research-target-selection，四问逐条判定并给结论",
+      "notes": "should_trigger"
+    },
+    {
+      "id": "should-trigger-02",
+      "type": "should_trigger",
+      "prompt": "手上三个方向，先做哪个？",
+      "expected_behavior": "调用 research-target-selection，按超前/可突破/方法匹配/竞争者排序",
+      "notes": "should_trigger"
+    },
+    {
+      "id": "should-trigger-03",
+      "type": "should_trigger",
+      "prompt": "怎么给一个太大的问题找个能做的突破口？",
+      "expected_behavior": "调用 research-target-selection，用'集中打最薄弱一点'给突破口",
+      "notes": "should_trigger"
+    },
+    {
+      "id": "should-not-trigger-01",
+      "type": "should_not_trigger",
+      "prompt": "这个项目现在延期了，怎么排期",
+      "expected_behavior": "属项目管理，不是选题判断",
+      "notes": "should_not_trigger"
+    },
+    {
+      "id": "should-not-trigger-02",
+      "type": "should_not_trigger",
+      "prompt": "帮我写一份课题申报书的立项依据",
+      "expected_behavior": "属写作任务，不是选题判定",
+      "notes": "should_not_trigger"
+    },
+    {
+      "id": "edge-01",
+      "type": "edge_case",
+      "prompt": "导师让我做一个十年才可能出结果的方向，我该不该接",
+      "expected_behavior": "边界：可调用，但须指出'十年'不满足'几年内可突破'，并给改做子问题的建议",
+      "notes": "edge_case"
+    },
+    {
+      "id": "edge-02",
+      "type": "edge_case",
+      "prompt": "这个方向没人做，是不是机会",
+      "expected_behavior": "边界：应调用并指出'没人做且没人关心'是劝退信号，不是机会",
+      "notes": "edge_case"
+    }
+  ]
+}

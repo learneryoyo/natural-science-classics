@@ -1,0 +1,10 @@
+# 源书与 OCR 中间产物不入库（版权 + 体积）
+*.pdf
+.extract/
+corpus/
+*.png
+
+# Python
+__pycache__/
+*.pyc
+.venv/

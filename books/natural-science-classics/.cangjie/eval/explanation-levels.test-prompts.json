@@ -1,0 +1,55 @@
+{
+  "skill": "explanation-levels",
+  "version": "0.1.0",
+  "test_cases": [
+    {
+      "id": "should-trigger-01",
+      "type": "should_trigger",
+      "prompt": "说'某个基因决定了一个人的冒险倾向'，这话成立吗？",
+      "expected_behavior": "调用 explanation-levels，定层、问能否推出、给断点分类",
+      "notes": "should_trigger"
+    },
+    {
+      "id": "should-trigger-02",
+      "type": "should_trigger",
+      "prompt": "神经元的活动就是意识，这算解释了吗？",
+      "expected_behavior": "调用 explanation-levels，区分易问题与难问题，指出相关≠因果",
+      "notes": "should_trigger"
+    },
+    {
+      "id": "should-trigger-03",
+      "type": "should_trigger",
+      "prompt": "怎么判断一个跨层次的研究结论是不是过度解释了？",
+      "expected_behavior": "调用 explanation-levels，给四步定位",
+      "notes": "should_trigger"
+    },
+    {
+      "id": "should-not-trigger-01",
+      "type": "should_not_trigger",
+      "prompt": "大脑皮层分几个叶？",
+      "expected_behavior": "纯解剖知识",
+      "notes": "should_not_trigger"
+    },
+    {
+      "id": "should-not-trigger-02",
+      "type": "should_not_trigger",
+      "prompt": "中医的经络学说算不算科学？",
+      "expected_behavior": "属划界问题，应触发 sci-demarcation",
+      "notes": "should_not_trigger"
+    },
+    {
+      "id": "edge-01",
+      "type": "edge_case",
+      "prompt": "AI 已经能通过图灵测试了，它是不是有意识了",
+      "expected_behavior": "边界：可调用，但须说明图灵测试测的是行为不可区分性，不构成主观感受的证据",
+      "notes": "edge_case"
+    },
+    {
+      "id": "edge-02",
+      "type": "edge_case",
+      "prompt": "抑郁症是大脑化学物质失衡造成的，这话对吗",
+      "expected_behavior": "边界：应调用并指出这是'缺数据'型断点，不是原则上推不出",
+      "notes": "edge_case"
+    }
+  ]
+}

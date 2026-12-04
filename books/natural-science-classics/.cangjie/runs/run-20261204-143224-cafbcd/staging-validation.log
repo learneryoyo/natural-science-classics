@@ -1,0 +1,6 @@
+  skill: .staging-run-20261204-143224-cafbcd-natural-science-classics   66 行    6445 字节
+
+共扫描 16 个 .md，其中 1 个 SKILL.md
+WARN  [name-dir] dist\.staging-run-20261204-143224-cafbcd-natural-science-classics\SKILL.md: name `natural-science-classics` 与目录名 `.staging-run-20261204-143224-cafbcd-natural-science-classics` 不一致
+
+结果: 0 errors, 1 warnings
