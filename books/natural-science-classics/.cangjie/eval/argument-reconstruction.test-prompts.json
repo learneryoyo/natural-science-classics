@@ -1,0 +1,55 @@
+{
+  "skill": "argument-reconstruction",
+  "version": "0.1.0",
+  "test_cases": [
+    {
+      "id": "should-trigger-01",
+      "type": "should_trigger",
+      "prompt": "帮我把这篇文章的论证拆一下，我总觉得它结论很硬但理由很软",
+      "expected_behavior": "调用 argument-reconstruction，输出四栏表并指出最薄弱一环",
+      "notes": "should_trigger"
+    },
+    {
+      "id": "should-trigger-02",
+      "type": "should_trigger",
+      "prompt": "他这段话里有没有没说出来的前提？",
+      "expected_behavior": "调用 argument-reconstruction，重点填'隐含前提'栏",
+      "notes": "should_trigger"
+    },
+    {
+      "id": "should-trigger-03",
+      "type": "should_trigger",
+      "prompt": "我要在组会上复述这篇论文的核心论证，怎么讲才不漏",
+      "expected_behavior": "调用 argument-reconstruction，先压主张再切推理步",
+      "notes": "should_trigger"
+    },
+    {
+      "id": "should-not-trigger-01",
+      "type": "should_not_trigger",
+      "prompt": "这段话翻译成英文怎么说",
+      "expected_behavior": "纯翻译任务，不涉及论证结构",
+      "notes": "should_not_trigger"
+    },
+    {
+      "id": "should-not-trigger-02",
+      "type": "should_not_trigger",
+      "prompt": "帮我判断这篇论文的实验数据有没有造假",
+      "expected_behavior": "属数据核查，不是论证结构分析",
+      "notes": "should_not_trigger"
+    },
+    {
+      "id": "edge-01",
+      "type": "edge_case",
+      "prompt": "他引用了三个诺奖得主的话来支持自己的观点，这论证成立吗",
+      "expected_behavior": "边界：可调用，但须说明'权威'只是理由的一种类型，不等于论证成立",
+      "notes": "edge_case"
+    },
+    {
+      "id": "edge-02",
+      "type": "edge_case",
+      "prompt": "帮我总结一下这本书讲了什么",
+      "expected_behavior": "边界：摘要任务，不应输出四栏表；若用户接着问'它怎么论证的'才触发",
+      "notes": "edge_case"
+    }
+  ]
+}

@@ -31,4 +31,4 @@ Copy-Item -Recurse ./natural-science-classics/natural-science-classics "$HOME/.a
 
 ## 来源与许可
 
-此仓库收录可安装的 skill，入口为 [SKILL.md](natural-science-classics/SKILL.md)。方法卡中的教材引文附有出处，权利归原权利人所有。项目自身内容沿用 MIT 许可。完整的提炼过程和评测记录见[原项目](https://github.com/learneryoyo/natural-science-classics-skill)，许可范围见 [LICENSE](LICENSE)。
+此仓库收录可安装的 skill，入口为 [SKILL.md](natural-science-classics/SKILL.md)。方法卡中的教材引文附有出处，权利归原权利人所有。项目自身内容沿用 MIT 许可。完整的提炼过程见[整书导读](books/natural-science-classics/DIGEST.md)，测试范围与结果见[评测记录](books/natural-science-classics/test-results.md)，许可范围见 [LICENSE](LICENSE)。

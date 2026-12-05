@@ -1,0 +1,77 @@
+p01	axiomatic-reconstruction	直接问公理清单与"没证明就用了"的那一步，正是列公理+查言必有据
+p02	none	统计功效与样本量评审，属于数据可靠性判断，11 个 skill 均不覆盖
+p03	hypothesis-triage	要区分约定与概括，正是三分类的核心问法
+p04	none	书籍摘要写作任务
+p05	sci-demarcation	"心理学算不算科学"是典型的划界判定
+p06	reference-frame-invariance	同时性的相对性要按两条原理判变与不变
+p07	theory-change-evaluation	范式不可通约下的优劣比较，落在四栏更替评价
+p08	teleology-to-mechanism	"部门存在是为了什么"是目的论表述，需四因分栏后改写为机制
+p09	none	翻译任务
+p10	molecular-info-flow	表观遗传是否推翻中心法则，正是查信息回流与传递/表达边界
+p11	research-target-selection	课题值不值得做，走四问判定
+p12	hypothesis-triage	"要不要设计实验验证"正是设定与可检验断言的处置问题
+p13	hypothesis-triage	问绝对时空是假设还是事实，本质是约定/中性/概括三分类
+p14	sci-demarcation	经络学说算不算科学，直接划界
+p15	axiomatic-reconstruction	问《物种起源》是否为公理化写作，需按公理-依赖结构核对
+p16	sci-demarcation	中世纪有无科学是划界问题，非单纯史实查询
+p17	molecular-info-flow	同基因不同表型定位到表达环节而非传递
+p18	none	事实查询
+p19	none	项目排期管理
+p20	explanation-levels	图灵测试与意识，属层次解释与难问题判定
+p21	teleology-to-mechanism	"心脏功能是泵血算不算目的论"要做四因分栏与标记改写
+p22	explanation-levels	化学失衡说是否成立，是相关与因果、层次的判定
+p23	explanation-levels	"神经元活动就是意识算解释了吗"是下层能否推出上层的断点判定
+p24	molecular-info-flow	镰状细胞贫血分子机制，定位到变异节点
+p25	axiomatic-reconstruction	欧氏公理化体系如何搭建，正是该 skill 的原型案例
+p26	research-target-selection	大问题找突破口，走四问筛选
+p27	research-target-selection	十年才可能出结果，按"几年内可突破"一问即判冒险
+p28	natural-selection-explanation	无用性状如何解释，需五步链条与完美论自检
+p29	molecular-info-flow	突变是否致病，定位信息流变异节点
+p30	none	解剖结构描述，无方法论诉求
+p31	teleology-to-mechanism	"植物为了阳光而向上长"是目的论表述，需标记—追问—改写
+p32	axiomatic-reconstruction	自建自洽规则体系，先定义后公理再排依赖
+p33	explanation-levels	单基因决定冒险倾向，属基因决定论与层次还原边界
+p34	research-target-selection	三方向排序，四问逐条判定
+p35	research-target-selection	"没人做是不是机会"对应可信竞争者一问
+p36	none	生命起源明确被 natural-selection-explanation 排除
+p37	explanation-levels	跨层次结论是否过度解释，正是断点分类的用途
+p38	sci-demarcation	燃素说算不算科学，问的是划界而非更替评价
+p39	argument-reconstruction	诉诸权威的论证是否成立，拆主张与理由即可
+p40	reference-frame-invariance	计价货币之别是参照系选择与不变量问题
+p41	none	场方程推导被 reference-frame-invariance 明确排除
+p42	teleology-to-mechanism	四因说如何套用，是该 skill 的四因分栏
+p43	none	史实查询
+p44	none	史实查询
+p45	none	解剖学常识查询
+p46	sci-demarcation	与 p14 同，经络学说划界
+p47	natural-selection-explanation	适者生存是否等于弱肉强食，属演化论误读纠正
+p48	none	申报书写作任务
+p49	theory-change-evaluation	牛顿是否被推翻、旧理论还剩什么价值，正是四栏遗留项
+p50	axiomatic-reconstruction	"地基有哪些"即列定义与公理
+p51	natural-selection-explanation	长颈鹿长颈的演化解释，填五步链条
+p52	natural-selection-explanation	性状为何被保留，走差异存活与积累
+p53	molecular-info-flow	获得性遗传为何错，查信息是否回流
+p54	argument-reconstruction	"结论硬理由软"是拆论证找最薄弱环
+p55	none	数值查询
+p56	none	统计计算
+p57	reference-frame-invariance	客观事实还是坐标系选择，是该 skill 的核心问法
+p58	hypothesis-triage	该不该做实验检验，属假设处置
+p59	theory-change-evaluation	两套几何体系无所谓谁更真，用证据/约定四栏比较
+p60	natural-selection-explanation	反驳设计论证需五步链条与完美论自检；非单纯改写"为了"句
+p61	sci-demarcation	占星术有体系但算不算科学，是划界
+p62	none	数据造假判断属数据可靠性，明确不在 argument-reconstruction 范围
+p63	natural-selection-explanation	算法与生物学的"适者生存"是否同义，属演化论误读辨析
+p64	teleology-to-mechanism	生态系统趋于平衡是否为目的，做目的表述标记与改写
+p65	argument-reconstruction	复述核心论证不漏，即四栏重建
+p66	reference-frame-invariance	双生子佯谬谁变老，两系各写后判不变量
+p67	theory-change-evaluation	日心说取代地心说是因更精确吗，落在证据与约定分栏
+p68	reference-frame-invariance	GPS 钟差是引力场边界内的变与不变判定
+p69	theory-change-evaluation	科学总被推翻是否不可信，属更替性质评价
+p70	argument-reconstruction	找隐含前提，是该 skill 的直接输出
+p71	axiomatic-reconstruction	法律体系能否公理化，做定义/公理/依赖体检
+p72	hypothesis-triage	两种模型结果一样该选哪个，正是"两种模型都对"的处置
+p73	hypothesis-triage	"假设用户喜欢深色模式怎么验证"是设定与可检验断言之分
+p74	none	数学证明任务
+p75	none	常数查询
+p76	argument-reconstruction	找没说出来的前提，同 p70
+p77	sci-demarcation	OKR 管理法算不算科学，是划界而非管理咨询
